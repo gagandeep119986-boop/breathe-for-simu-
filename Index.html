@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breathe, My Bache 🌙</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="rain" aria-hidden="true"></div>
+
+  <button id="soundButton" class="sound-button" onclick="toggleRain()">
+    ♫ TURN ON RAIN
+  </button>
+
+  <main>
+    <!-- WELCOME -->
+    <section id="welcome" class="screen active">
+      <div class="panel">
+        <div class="moon">☾</div>
+        <p class="eyebrow">A LITTLE PLACE JUST FOR YOU</p>
+        <h1>Breathe, my bache.</h1>
+        <p class="subtitle">
+          Hey, my hardworking girl. Put everything down for a minute.
+          No syllabus, no exams, no pressure. Just you and me for a little while.
+        </p>
+        <button onclick="showScreen('breathing')">COME, SIT WITH ME ❤️</button>
+        <p class="tiny">MADE WITH LOVE, BY EKASH</p>
+      </div>
+    </section>
+
+    <!-- BREATHING -->
+    <section id="breathing" class="screen">
+      <div class="panel">
+        <p class="eyebrow">LET'S TAKE A LITTLE PAUSE</p>
+        <h1>Nothing else matters right now.</h1>
+        <p class="subtitle">
+          Follow the moon. Breathe gently. There's nowhere else you need to be.
+        </p>
+
+        <div class="breathing-area">
+          <div class="breathing-orb" id="breathingOrb">
+            <span>☾</span>
+          </div>
+          <p id="breathInstruction" class="breath-instruction">Ready?</p>
+        </div>
+
+        <p class="tiny">A GENTLE BREATHING EXERCISE</p>
+        <button id="breathButton" onclick="startBreathing()">START BREATHING</button>
+        <button class="quiet-button" onclick="showScreen('doors')">SKIP FOR NOW</button>
+      </div>
+    </section>
+
+    <!-- FOUR DOORS -->
+    <section id="doors" class="screen">
+      <div class="panel">
+        <p class="eyebrow">WHAT DOES MY GIRL NEED?</p>
+        <h1>Choose your little corner.</h1>
+        <p class="subtitle">No wrong choice, mere bache. Just choose what feels right.</p>
+
+        <div class="door-grid">
+          <button class="door" onclick="openDoor('comfort')">
+            <span>🌷</span>
+            <strong>I need comfort</strong>
+            <small>Let me feel loved.</small>
+          </button>
+
+          <button class="door" onclick="openDoor('distraction')">
+            <span>☁️</span>
+            <strong>Distract me</strong>
+            <small>Make me smile.</small>
+          </button>
+
+          <button class="door" onclick="openDoor('miss')">
+            <span>💌</span>
+            <strong>I miss you</strong>
+            <small>Tell me something.</small>
+          </button>
+
+          <button class="door" onclick="openDoor('quiet')">
+            <span>🌙</span>
+            <strong>I need quiet</strong>
+            <small>Let me just exist.</small>
+          </button>
+        </div>
+
+        <button class="quiet-button" onclick="showScreen('letter')">READ MY LETTER ❤️</button>
+      </div>
+    </section>
+
+    <!-- COMFORT -->
+    <section id="comfort" class="screen">
+      <div class="panel">
+        <div class="moon">🌷</div>
+        <p class="eyebrow">A LITTLE REMINDER</p>
+        <h1>You're doing better than you think.</h1>
+        <p class="long-message">
+          Mere bache, you don't have to figure everything out today.
+          You don't have to be perfect. You don't have to be strong every second.
+          Take things one at a time, meri jaan. I'm proud of you, even on the days
+          when you don't feel proud of yourself.
+        </p>
+        <button onclick="showScreen('letter')">A LETTER FROM ME 💌</button>
+        <button class="quiet-button" onclick="showScreen('doors')">GO BACK</button>
+      </div>
+    </section>
+
+    <!-- DISTRACTION -->
+    <section id="distraction" class="screen">
+      <div class="panel">
+        <div class="moon">☁️</div>
+        <p class="eyebrow">NO STUDYING FOR THIS MINUTE</p>
+        <h1>Let's be silly.</h1>
+        <p class="subtitle">Tap the button for a tiny question.</p>
+        <div class="question-card">
+          <p id="sillyQuestion">If we were two clouds, which one would be you?</p>
+        </div>
+        <button onclick="nextQuestion()">GIVE ME ANOTHER 😂</button>
+        <button class="quiet-button" onclick="showScreen('doors')">GO BACK</button>
+      </div>
+    </section>
+
+    <!-- MISS YOU -->
+    <section id="miss" class="screen">
+      <div class="panel">
+        <div class="moon">💌</div>
+        <p class="eyebrow">IF YOU'RE MISSING ME</p>
+        <h1>Imagine I'm sitting beside you.</h1>
+        <p class="long-message">
+          I'd probably ask you to keep your books aside for a minute,
+          look at me, and tell me everything that's going on in that little head
+          of yours. And then I'd remind you that you don't have to face every
+          difficult day alone.
+        </p>
+        <p class="subtitle">A big hug from your Ekash. ❤️</p>
+        <button onclick="showScreen('letter')">OPEN YOUR LETTER</button>
+        <button class="quiet-button" onclick="showScreen('doors')">GO BACK</button>
+      </div>
+    </section>
+
+    <!-- QUIET -->
+    <section id="quiet" class="screen">
+      <div class="panel">
+        <div class="moon">🌙</div>
+        <p class="eyebrow">NO WORDS REQUIRED</p>
+        <h1>You can rest here.</h1>
+        <p class="subtitle">
+          No tasks. No questions. No expectations.
+          Just the rain, the stars, and a little peace.
+        </p>
+        <div class="stars">✦　·　✧　·　✦</div>
+        <button onclick="showScreen('doors')">WHEN I'M READY</button>
+      </div>
+    </section>
+
+    <!-- PERSONAL LETTER -->
+    <section id="letter" class="screen">
+      <div class="panel letter-panel">
+        <p class="eyebrow">A LETTER FROM YOUR EKASH</p>
+        <h1>For my brave girl.</h1>
+
+        <div class="letter-text">
+          <p>Mere bache, meriii jaaan. ❤️</p>
+
+          <p>I know you have a lot going on. I know sometimes it gets overwhelming, and sometimes you feel like you have to manage everything at once.</p>
+
+          <p>But listen to me, meri jaan. You are so much more than an exam, a paper, a result or a difficult day.</p>
+
+          <p>I see how hard you try. I see your efforts, your dedication and the way you keep going even when things aren't easy.</p>
+
+          <p>Please be a little kinder to yourself. Take breaks without feeling guilty. Drink some water. Eat properly. Sleep when you need to.</p>
+
+          <p>You don't need to earn my love by achieving something. I'm already proud of you, my hardworking honey bee.</p>
+
+          <p>And whenever the world feels a little too loud, come back here and remember: your Ekash is cheering for you. Always.</p>
+
+          <p>Love youuu, merii jaan. Kissi. ❤️</p>
+        </div>
+
+        <button onclick="showScreen('final')">ONE LAST THING 🌙</button>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="screen">
+      <div class="panel">
+        <div class="moon">🌙</div>
+        <p class="eyebrow">UNTIL WE MEET AGAIN</p>
+        <h1>You've got this, my bache.</h1>
+        <p class="subtitle">
+          Now take a deep breath, stretch a little, and go at your own pace.
+          I'm proud of you. Not just for what you achieve, but for who you are.
+        </p>
+        <div class="pumping-heart">❤️</div>
+        <p class="date">ALWAYS HERE. ALWAYS YOURS.</p>
+        <button onclick="showScreen('welcome')">COME BACK ANYTIME</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="rainAudio" loop preload="none">
+    <source src="rain.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
